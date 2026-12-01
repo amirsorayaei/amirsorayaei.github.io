@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Turns the GitHub Pages export into a redirect to Vercel.
+ * Turns the GitHub Pages export into a redirect to www.amirsorayaei.com.
  *
- * amirsorayaei.github.io is the address already shared on LinkedIn, but Vercel
+ * amirsorayaei.github.io is an address already shared on LinkedIn, but Vercel
  * Web Analytics only counts pages Vercel serves. So every HTML page in out/ is
- * replaced with a stub that forwards to the same path, query and hash on
- * Vercel, where the visit is counted. 404.html does the same for any path
+ * replaced with a stub that forwards to the same path, query and hash on the
+ * Vercel-served domain, where the visit is counted. 404.html does the same for any path
  * Pages does not know, so old links still land somewhere real.
  *
  * Each stub keeps the original page's title, description and Open Graph tags,
@@ -21,7 +21,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 
 const OUT = "out";
-const TARGET = "https://amirsorayaei-github-io.vercel.app";
+const TARGET = "https://www.amirsorayaei.com";
 
 /** Every .html file under dir, recursively. */
 async function htmlFiles(dir) {
