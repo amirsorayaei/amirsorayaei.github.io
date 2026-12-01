@@ -18,12 +18,11 @@ export const site = {
   resumePdf: "/AmirSorayaei-Resume.pdf",
   /**
    * Where the site answers. Open Graph images are absolute URLs built from
-   * this, so it must point at a host that resolves. Vercel, because
-   * amirsorayaei.github.io only redirects there (scripts/redirect-pages.mjs).
+   * this, so it must point at a host that resolves. The apex redirects to www
+   * on Vercel, and amirsorayaei.github.io forwards here too
+   * (scripts/redirect-pages.mjs).
    */
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://amirsorayaei-github-io.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.amirsorayaei.com",
 } as const;
 
 /**
