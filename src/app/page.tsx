@@ -4,6 +4,7 @@ import { EngagementRow } from "@/components/engagement-row";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { attributed } from "@/content/claims";
 import { engagements } from "@/content/work";
+import { projects } from "@/content/projects";
 import { site, thesis, capabilities, about } from "@/content/site";
 
 const longestMonths = Math.max(...engagements.map((e) => e.months));
@@ -114,7 +115,7 @@ export default function Home() {
           id="work"
           className="pt-10 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl"
         >
-          Four companies, newest first
+          Four companies, most recent first
         </h2>
 
         <div className="divide-y divide-line-soft">
@@ -125,6 +126,59 @@ export default function Home() {
               longestMonths={longestMonths}
             />
           ))}
+        </div>
+      </section>
+
+      {/* --- projects ------------------------------------------------------ */}
+      <section aria-labelledby="projects" className="pt-6 pb-14">
+        <div className="measure" />
+        <div className="grid gap-8 pt-10 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+          <h2
+            id="projects"
+            className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl"
+          >
+            Outside the run
+          </h2>
+          <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {projects.map((p) => (
+              <article key={p.id} className="flex flex-col gap-3">
+                <header className="flex flex-col gap-1">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em]">
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="group inline-flex items-start gap-1.5 decoration-line-soft underline-offset-[0.22em] hover:underline"
+                      >
+                        {p.name}
+                        <ArrowUpRight
+                          className="mt-1 size-4 shrink-0 text-line transition-colors group-hover:text-signal"
+                          aria-hidden
+                        />
+                        <span className="sr-only">(opens {p.name} in a new tab)</span>
+                      </a>
+                    ) : (
+                      p.name
+                    )}
+                  </h3>
+                  <p className="annotation">{p.kind}</p>
+                </header>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  {p.brief}
+                </p>
+                <p className="text-base leading-relaxed text-foreground">
+                  {p.built.display}.
+                </p>
+                {p.built.scopeNote ? (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {p.built.scopeNote}
+                  </p>
+                ) : null}
+                <p className="note">{p.tools.join("  ·  ")}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

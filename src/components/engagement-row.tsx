@@ -68,16 +68,22 @@ export function EngagementRow({
           aria-hidden
         />
 
-        <dl className="flex flex-col gap-2">
-          <div>
-            <dt className="annotation">Where</dt>
-            <dd className="text-sm text-muted-foreground">{location}</dd>
-          </div>
-          <div>
-            <dt className="annotation">Mode</dt>
-            <dd className="text-sm text-muted-foreground">{mode}</dd>
-          </div>
-        </dl>
+        {location || mode ? (
+          <dl className="flex flex-col gap-2">
+            {location ? (
+              <div>
+                <dt className="annotation">Where</dt>
+                <dd className="text-sm text-muted-foreground">{location}</dd>
+              </div>
+            ) : null}
+            {mode ? (
+              <div>
+                <dt className="annotation">Mode</dt>
+                <dd className="text-sm text-muted-foreground">{mode}</dd>
+              </div>
+            ) : null}
+          </dl>
+        ) : null}
       </div>
 
       {/* the work */}
