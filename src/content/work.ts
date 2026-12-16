@@ -18,11 +18,13 @@ export type Engagement = {
   /** The company's public site. Null when none exists. */
   url: string | null;
   start: string;
+  /** "Present" while the engagement is current. */
   end: string;
-  /** Months served. Drawn to true scale on the run, never eyeballed. */
+  /** Months served, counted inclusively. Drawn to true scale, never eyeballed. */
   months: number;
-  location: string;
-  mode: "Remote" | "On-site";
+  /** Null where the CV shows no location for this engagement. */
+  location: string | null;
+  mode: "Remote" | "On-site" | null;
   /** What the company does, in plain terms. Two or three sentences, no more. */
   brief: string;
   /** The one measured change this engagement is remembered by. */
@@ -34,7 +36,69 @@ export type Engagement = {
   caseStudies: CaseStudyLink[];
 };
 
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/**
+ * A "Mon YYYY" date as a month count, so engagements can be placed on one
+ * axis. "Present" is the build month: the site is static, so it is as current
+ * as the last deploy.
+ */
+export function monthIndex(date: string): number {
+  if (date === "Present") {
+    const now = new Date();
+    return now.getFullYear() * 12 + now.getMonth();
+  }
+  const [mon, year] = date.split(" ");
+  const m = MONTHS.indexOf(mon);
+  if (m < 0 || !year) throw new Error(`Unreadable date "${date}"`);
+  return Number(year) * 12 + m;
+}
+
+/** Inclusive month count, matching how the fixed engagements are counted. */
+const monthsServed = (start: string, end: string) =>
+  monthIndex(end) - monthIndex(start) + 1;
+
 export const engagements: Engagement[] = [
+  {
+    id: "app",
+    shortName: "A.P.P",
+    mark: "/marks/top-menu.png",
+    company: "A.P.P Software Solutions",
+    role: "Senior Full-Stack Developer",
+    url: null,
+    start: "Sep 2020",
+    end: "Present",
+    months: monthsServed("Sep 2020", "Present"),
+    location: null,
+    mode: null,
+    brief:
+      "A software consultancy with two subscription products for local businesses. Top Menu puts restaurant menus and ordering on a phone, with web panels and a desktop app for the restaurant. eCatalog did the same for product catalogues.",
+    headline: deltas.topMenuLoad,
+    built: [
+      claims.appPromotion,
+      claims.topMenuEndToEnd,
+      claims.topMenuFromZero,
+      claims.ecatalogArchitecture,
+      claims.appTeam,
+    ],
+    context: [claims.topMenuCustomers, claims.topMenuVisits],
+    caseStudies: [
+      {
+        slug: "top-menu",
+        title: "A 4MB bundle and 400 restaurants",
+        url: "https://topmenumarket.com",
+      },
+      {
+        slug: "ecatalog",
+        title: "Setting the architecture, then handing it over",
+        url: null,
+      },
+    ],
+  },
+
   {
     id: "levita",
     shortName: "Levita",
@@ -50,7 +114,12 @@ export const engagements: Engagement[] = [
     brief:
       "Telemedicine for Albania. A patient picks a doctor by specialty or symptom, pays, and meets them on video inside the product. Prescriptions and lab results land back in their account afterwards.",
     headline: deltas.levitaRegistration,
-    built: [claims.levitaOwnership, claims.levitaConsultation],
+    built: [
+      claims.levitaOwnership,
+      claims.levitaConsultation,
+      claims.levitaPayments,
+      claims.levitaAccess,
+    ],
     context: [claims.levitaScale],
     caseStudies: [
       {
@@ -90,40 +159,6 @@ export const engagements: Engagement[] = [
     ],
   },
   {
-    id: "app",
-    shortName: "A.P.P",
-    mark: "/marks/top-menu.png",
-    company: "A.P.P Software Solutions",
-    role: "Lead Front-End Developer",
-    url: null,
-    start: "Sep 2020",
-    end: "Sep 2023",
-    months: 36,
-    location: "Mashhad, Iran",
-    mode: "On-site",
-    brief:
-      "Two subscription products for local businesses. Top Menu put restaurant menus and ordering on a phone. eCatalog did the same for product catalogues. Both sold on renewable annual plans with support.",
-    headline: deltas.topMenuLoad,
-    built: [
-      claims.topMenuFromZero,
-      claims.ecatalogArchitecture,
-      claims.appTeam,
-    ],
-    context: [claims.topMenuCustomers, claims.topMenuVisits],
-    caseStudies: [
-      {
-        slug: "top-menu",
-        title: "A 4MB bundle and 400 restaurants",
-        url: "https://topmenumarket.com",
-      },
-      {
-        slug: "ecatalog",
-        title: "Setting the architecture, then handing it over",
-        url: null,
-      },
-    ],
-  },
-  {
     id: "hoomaan",
     shortName: "Hoomaan",
     mark: null,
@@ -144,4 +179,8 @@ export const engagements: Engagement[] = [
   },
 ];
 
-export const totalMonths = engagements.reduce((sum, e) => sum + e.months, 0);
+/** First month on the run and the build month, for the shared time axis. */
+export const runStart = Math.min(...engagements.map((e) => monthIndex(e.start)));
+export const runEnd = Math.max(...engagements.map((e) => monthIndex(e.end)));
+/** Calendar span, not a sum: engagements overlap. */
+export const spanMonths = runEnd - runStart + 1;

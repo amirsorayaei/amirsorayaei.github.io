@@ -8,7 +8,7 @@
 
 export const site = {
   name: "Amir Sorayaei",
-  title: "Senior Full-Stack Developer",
+  title: "Senior Full-Stack Engineer",
   /** Confirmed for display 2026-08-30. Dated claim. Remove on request. */
   availability: "Open to full-time remote roles",
   experienceYears: "7+",
@@ -44,7 +44,15 @@ export const capabilities: Capability[] = [
     name: "Product frontend",
     detail:
       "Portals, editors, and media-heavy interfaces. Shared UI primitives and documented standards so one change lands in one place.",
-    tools: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Radix"],
+    tools: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Vue.js",
+      "TanStack Query",
+      "Electron",
+      "Tailwind CSS",
+    ],
   },
   {
     name: "Real-time and video",
@@ -55,8 +63,16 @@ export const capabilities: Capability[] = [
   {
     name: "Backend and workflows",
     detail:
-      "Serverless backend behind interconnected workflows: booking, consultations, reports, prescriptions, labs, notifications.",
-    tools: ["Convex", "Node.js", "REST APIs", "Webhooks"],
+      "Serverless backend behind interconnected workflows: booking, consultations, reports, prescriptions, labs, notifications. A PHP and Laravel API behind restaurant ordering, analytics, and a customer club.",
+    tools: [
+      "Convex",
+      "Node.js",
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "REST and GraphQL APIs",
+      "Webhooks",
+    ],
   },
   {
     name: "Payments",
@@ -83,10 +99,17 @@ export const capabilities: Capability[] = [
     tools: ["RBAC", "Tenant isolation", "Hashed credentials"],
   },
   {
-    name: "Quality gates",
+    name: "Delivery and quality",
     detail:
       "End-to-end checks on signup and onboarding running in CI before deployment, with recorded failure video to find the exact broken step.",
-    tools: ["Cypress", "GitLab CI", "ESLint", "TypeScript constraints"],
+    tools: [
+      "Cypress",
+      "Docker",
+      "GitLab CI",
+      "Vercel",
+      "Cloudflare",
+      "ESLint",
+    ],
   },
 ];
 

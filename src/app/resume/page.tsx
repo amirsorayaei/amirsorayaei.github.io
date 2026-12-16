@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Download } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { engagements } from "@/content/work";
+import { projects } from "@/content/projects";
 import { site, education, languages, capabilities } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -83,11 +84,11 @@ export default function ResumePage() {
           </div>
 
           <p className="max-w-[68ch] text-base leading-relaxed">
-            Senior full-stack developer with {site.experienceYears} years
-            delivering React, Next.js, and TypeScript products across
-            telemedicine, real-estate SaaS, and commerce. Owns features from
-            frontend architecture through serverless workflows, real-time video,
-            payments, AI integrations, and production delivery.
+            Senior full-stack engineer with {site.experienceYears} years of
+            experience who takes unfinished products to production and owns
+            them afterwards. Took two half-built telemedicine apps live on
+            Convex and built their payments, real-time consultations, and
+            tenant-scoped access. Works with React, TypeScript, and Node.js.
           </p>
         </div>
 
@@ -108,7 +109,8 @@ export default function ResumePage() {
                   </span>
                 </h3>
                 <p className="annotation">
-                  {e.start} to {e.end} · {e.mode}
+                  {e.start} to {e.end}
+                  {e.mode ? ` · ${e.mode}` : null}
                 </p>
               </div>
 
@@ -132,6 +134,27 @@ export default function ResumePage() {
                   </p>
                 </li>
               </ul>
+            </div>
+          ))}
+        </section>
+
+        {/* projects */}
+        <section className="flex flex-col gap-6">
+          <h2 className="border-b border-line-soft pb-2 text-lg font-semibold tracking-[-0.02em]">
+            Projects
+          </h2>
+          {projects.map((p) => (
+            <div key={p.id} className="flex flex-col gap-2">
+              <h3 className="text-lg font-semibold tracking-[-0.02em]">
+                {p.name}
+                <span className="font-normal text-muted-foreground">
+                  {" · "}
+                  {p.kind}
+                </span>
+              </h3>
+              <p className="max-w-[64ch] text-base leading-relaxed">
+                {p.built.display}.
+              </p>
             </div>
           ))}
         </section>

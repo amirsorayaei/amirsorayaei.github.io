@@ -38,7 +38,7 @@ const fontUri = `data:font/woff2;base64,${fontData.toString("base64")}`;
 const CARDS = [
   {
     file: "default.png",
-    eyebrow: "Senior Full-Stack Developer",
+    eyebrow: "Senior Full-Stack Engineer",
     title: "I build the product, then I find out if it worked.",
     foot: "amirsorayaei.com",
   },

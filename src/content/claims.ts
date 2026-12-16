@@ -159,6 +159,20 @@ export const claims = {
       "Replaced an external Google Meet workflow with an in-product Daily/WebRTC consultation experience by month three",
     source: "Levita built-in consultation system.",
   },
+  levitaPayments: {
+    id: "levita-payments",
+    evidence: "confirmed",
+    display:
+      "Built Stripe Checkout and payouts with signed webhooks: payment before booking, doctor wallets, and admin-approved withdrawals",
+    source: "Amir's updated CV, 2026-12-15. Levita payments workflow.",
+  },
+  levitaAccess: {
+    id: "levita-access",
+    evidence: "confirmed",
+    display:
+      "Implemented role-based access control and tenant isolation across five portals, behind fail-closed authorization",
+    source: "Amir's updated CV, 2026-12-15. Levita role and tenant scoping.",
+  },
   levitaScale: {
     id: "levita-patients",
     evidence: "approximate",
@@ -196,6 +210,20 @@ export const claims = {
     display:
       "Extracted reusable video players into independently versioned NPM packages and enforced the supported APIs through TypeScript and ESLint rules, so updates landed in one place instead of being forked per team",
     source: "Roomvu media architecture and consistency.",
+  },
+  appPromotion: {
+    id: "app-promotion",
+    evidence: "confirmed",
+    display:
+      "Promoted to Senior Front-End in 2023 and Senior Full-Stack in 2025, and own the technical decisions for Top Menu across the API, the web panels, and the desktop apps",
+    source: "Amir's updated CV, 2026-12-15. Ledger, 'Amir's own updated CVs'.",
+  },
+  topMenuEndToEnd: {
+    id: "topmenu-end-to-end",
+    evidence: "confirmed",
+    display:
+      "Build Top Menu features end to end across the PHP/Laravel API and the Next.js and Electron panels: customer analytics, a customer club with OTP enrolment, and print monitoring for restaurant tills",
+    source: "Amir's updated CV, 2026-12-15. Ledger, 'Amir's own updated CVs'.",
   },
   topMenuFromZero: {
     id: "topmenu-from-zero",
@@ -237,6 +265,22 @@ export const claims = {
     evidence: "approximate",
     display: "Supported more than 30 annual eCatalog subscriptions",
     source: "Metrics ledger, A.P.P, row 4.",
+  },
+  goftarLaunch: {
+    id: "goftar-launch",
+    evidence: "confirmed",
+    display:
+      "Launched a Persian and English subtitle SaaS on Next.js, Convex, and Soniox, with uploads, background transcription jobs, caption editing, and SRT and VTT export",
+    scopeNote: "An independent project, built and run alone.",
+    source: "Ledger, 'Amir's own updated CVs', Projects.",
+  },
+  monshiReservations: {
+    id: "monshi-reservations",
+    evidence: "confirmed",
+    display:
+      "Built clinic reservation workflows and a per-channel SmartBox inbox across the React panels and the API",
+    scopeNote: "Freelance work on a client's CRM and reservation product.",
+    source: "Ledger, 'Amir's own updated CVs', Projects.",
   },
   hoomaanEcosystem: {
     id: "hoomaan-ecosystem",
